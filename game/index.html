@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterns of the Ninth Tide — a card duel</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="table" aria-label="Lanterns of the Ninth Tide card table">
+  <div id="lantern-string" aria-hidden="true">🏮🏮🏮🏮🏮🏮🏮🏮🏮</div>
+  <header id="foe-bar" class="player-bar">
+    <div class="who">🧙 THE KEEPER <span id="tricks-foe" class="tricks">Tricks 0</span></div>
+    <div class="life"><span class="life-num" id="life-foe">24</span><div class="bar"><div id="bar-foe"></div></div><span id="lanterns-foe"></span></div>
+  </header>
+
+  <section id="hand-foe" class="hand foe" aria-label="The Keeper's hand, face up"></section>
+
+  <section id="center">
+    <div id="deck" aria-hidden="true"><div class="deck-card"></div><div class="deck-card"></div><div id="round-label">Hand 1</div></div>
+    <div id="slot-foe" class="slot"></div>
+    <div id="versus">⚔</div>
+    <div id="slot-you" class="slot"></div>
+    <div id="trump-box">
+      <div id="trump-chip"></div>
+      <div id="streak-chip"></div>
+    </div>
+  </section>
+
+  <div id="message" role="status" aria-live="polite"></div>
+
+  <section id="hand-you" class="hand you" aria-label="Your hand"></section>
+
+  <footer id="you-bar" class="player-bar">
+    <div class="who">🏮 YOU <span id="tricks-you" class="tricks">Tricks 0</span></div>
+    <div class="life"><span class="life-num" id="life-you">24</span><div class="bar"><div id="bar-you"></div></div><span id="lanterns-you"></span></div>
+    <div id="controls">
+      <button id="btn-restart" type="button">↻ New duel (R)</button>
+      <button id="btn-mute" type="button">🔊 Sound (M)</button>
+      <button id="btn-help" type="button">? Rules (H)</button>
+    </div>
+  </footer>
+
+  <div id="overlay-title" class="overlay show">
+    <div class="panel">
+      <div class="title-lanterns" aria-hidden="true">🏮 🏮 🏮</div>
+      <h1>LANTERNS<br><span>of the Ninth Tide</span></h1>
+      <p class="tagline">An open-hand card duel against the Keeper. Both hands lie face-up
+      under glass — read his cards, counter his leads, and snuff his 24 lantern-light to zero.</p>
+      <ul class="rules">
+        <li><b>Follow suit</b> if you can. The <b>lantern (trump) suit</b> beats every other suit.</li>
+        <li>Trick winner snuffs <b>2 light</b> (+1 overwhelming, +1 Great Lantern 9, +2 capturing one).</li>
+        <li>Win <b>two tricks in a row</b> to kindle a streak: further wins snuff <b>+2</b>.</li>
+        <li>Can't follow? Trump in — or shed a <b>1–2 off-suit to bank a spark and heal 1</b>.</li>
+      </ul>
+      <button id="btn-start" type="button" class="big">▶ Light the lanterns — Start duel</button>
+      <p class="keys">Mouse: click a glowing card &nbsp;·&nbsp; Keys: 1–7 play, ←/→ + Enter, R restart, M mute, H rules</p>
+    </div>
+  </div>
+
+  <div id="overlay-end" class="overlay">
+    <div class="panel">
+      <h1 id="end-heading"></h1>
+      <p id="end-detail" class="tagline"></p>
+      <button id="btn-again" type="button" class="big">↻ Duel again</button>
+      <p class="keys">or press R</p>
+    </div>
+  </div>
+
+  <div id="overlay-help" class="overlay">
+    <div class="panel">
+      <h1 class="small-h">How the duel works</h1>
+      <ul class="rules">
+        <li>36 cards: Ember, Tide, Gale and Star, values 1–9. Seven each, all face-up.</li>
+        <li>The leader plays; the other must follow suit if able. Highest of the led suit wins, unless a lantern-suit card trumps it. Winner leads next.</li>
+        <li>Damage: 2 base, +1 if you win by 5+, +1 winning with a 9, +2 capturing the loser's 9, +2 while kindled (2+ straight wins).</li>
+        <li>Off-suit 1s and 2s shed instead of trumping heal their player 1 (banked spark).</li>
+        <li>Hands reshuffle with a new lantern suit until someone's light reaches zero.</li>
+      </ul>
+      <button id="btn-close-help" type="button" class="big">Back to the table</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
